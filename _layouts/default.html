@@ -9,8 +9,41 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <meta name="robots" content="noindex, nofollow">
+  <script>
+    /* Family lock screen: hides the site until the password is entered once on this device. */
+    try { if (localStorage.getItem("stillwagon.unlocked") !== "1") document.documentElement.classList.add("locked"); }
+    catch (_) { document.documentElement.classList.add("locked"); }
+  </script>
 </head>
 <body>
+  <div id="lock" class="lock">
+    <form class="lock-box" id="lock-form">
+      <h1 class="lock-title">{{ site.title }}</h1>
+      <p class="lock-sub">This cookbook is just for family. Enter the password to come in.</p>
+      <input id="lock-pass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+      <button type="submit">Open the cookbook</button>
+      <p class="lock-error" id="lock-error" role="alert"></p>
+    </form>
+  </div>
+  <script>
+    (function () {
+      var HASH = "9691cf90923cba9d50a547cd5af5c04ebc0f40055a10f2f38a8b020a02e83c9d";
+      var form = document.getElementById("lock-form");
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var guess = document.getElementById("lock-pass").value.trim().toLowerCase();
+        var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(guess));
+        var hex = Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+        if (hex === HASH) {
+          try { localStorage.setItem("stillwagon.unlocked", "1"); } catch (_) {}
+          document.documentElement.classList.remove("locked");
+        } else {
+          document.getElementById("lock-error").textContent = "That's not it. Try again.";
+        }
+      });
+    })();
+  </script>
 
   <main>
     {{ content }}

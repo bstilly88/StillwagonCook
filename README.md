@@ -59,3 +59,26 @@ In the repo, go to **Settings → Collaborators → Add people** and invite them
 ## Remove the samples
 
 Delete the three sample recipes in `_recipes/` once you've added real ones.
+
+## Family photos
+
+Every recipe page has a **Family photos** section with an **📷 Add a photo** button. Photos are shrunk on the phone or computer, then saved straight into `assets/photos/family/<recipe-name>/` and show up for everyone a minute or two later.
+
+Uploading needs a **family upload key** (entered once per device, and saved only in that browser):
+
+1. On GitHub, go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Name it `Stillwagon Cook photos`, pick an expiration, and under **Repository access** choose **Only select repositories → StillwagonCook**.
+3. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**. Leave everything else alone.
+4. Click **Generate token** and copy it. That's the family upload key. Share it only with family.
+
+Anyone with the key can change files in this repository, so if it ever gets out, delete the token on GitHub and make a new one. To remove a photo, delete its file from `assets/photos/family/`.
+
+## Comments
+
+Under the photos, every recipe has **💬 Add a comment**. People type their name and a comment; it posts with the same family upload key as photos (entered once per device) and shows up for everyone a minute or two later. Each comment is a small file in the `_comments` folder; delete the file to remove a comment.
+
+## Password
+
+The site opens to a lock screen. The password is checked on the visitor's device and remembered there after the first time (it isn't case-sensitive). It keeps casual visitors and search engines out, but this repository is public, so the recipes themselves can still be read on GitHub.
+
+To change the password, put the new one in lowercase through a SHA-256 generator and replace the `HASH` value in `_layouts/default.html`.
