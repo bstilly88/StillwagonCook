@@ -23,6 +23,8 @@
       <p class="lock-sub">This cookbook is just for family. Enter the password to come in.</p>
       <input id="lock-pass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
       <button type="submit">Open the cookbook</button>
+      <button class="lock-hint-btn" id="lock-hint-btn" type="button" onclick="document.getElementById('lock-hint').hidden=false;this.hidden=true">Need a hint?</button>
+      <p class="lock-hint" id="lock-hint" hidden>Hint: The town Grandma<br>Nancy lived in</p>
       <p class="lock-error" id="lock-error" role="alert"></p>
     </form>
   </div>

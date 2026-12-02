@@ -282,3 +282,9 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
 .comment-status.bad { color: #a12a1a; }
 @media print { .family-comments { display: none; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lock-box .lock-hint-btn {
+  width: auto; margin-top: 12px; padding: 0; background: none; border: 0; border-radius: 0;
+  color: var(--muted); font-size: .95rem; text-decoration: underline;
+}
+.lock-hint { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.lock-hint[hidden], .lock-hint-btn[hidden] { display: none; }
