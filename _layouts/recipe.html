@@ -83,7 +83,8 @@ layout: default
     <p class="comment-status" role="status"></p>
   </section>
 
-  <button class="print-btn" onclick="window.print()">Print this recipe</button>
+  <button class="print-btn" type="button">Print this recipe</button>
+  <p class="print-tip" role="status" hidden></p>
 </article>
 <script src="{{ '/assets/grams.js' | relative_url }}"></script>
 <script src="{{ '/assets/scale.js' | relative_url }}"></script>
@@ -91,3 +92,4 @@ layout: default
 <script src="{{ '/assets/family-key.js' | relative_url }}"></script>
 <script src="{{ '/assets/photos.js' | relative_url }}"></script>
 <script src="{{ '/assets/comments.js' | relative_url }}"></script>
+<script src="{{ '/assets/print.js' | relative_url }}"></script>

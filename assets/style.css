@@ -377,3 +377,8 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
 }
 .section-head .add-photo-btn:hover, .section-head .add-comment-btn:hover { color: var(--accent); border-color: var(--accent-soft); }
 .section-head button[hidden] { display: none; }
+
+/* Tip shown when a browser can't print */
+.print-tip { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-size: .95rem; }
+.print-tip[hidden] { display: none; }
+@media print { .print-tip { display: none; } }
