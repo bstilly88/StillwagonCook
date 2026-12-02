@@ -54,14 +54,7 @@ layout: default
       <button type="submit">Continue</button>
       <button class="pw-cancel" type="button">Cancel</button>
     </form>
-    <form class="setup-form" hidden>
-      <label>GitHub key <input class="setup-input" type="password" autocomplete="off" placeholder="Paste the GitHub key here"></label>
-      <p class="key-help">For whoever runs the cookbook. This locks your GitHub key inside the site with the cookbook password, so family can add photos and comments without it.</p>
-      <button type="submit">Save for everyone</button>
-      <button class="setup-cancel" type="button">Cancel</button>
-    </form>
     <p class="photo-status" role="status"></p>
-    <button class="key-link" type="button">Set up uploads (owner)</button>
   </section>
 
   {% assign recipe_comments = site.comments | where: "recipe", page.slug | sort: "date" %}

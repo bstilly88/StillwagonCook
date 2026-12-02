@@ -14,12 +14,10 @@
   const status = box.querySelector(".photo-status");
   const pwForm = box.querySelector(".pw-form");
   const pwInput = box.querySelector(".pw-input");
-  const setupForm = box.querySelector(".setup-form");
-  const setupInput = box.querySelector(".setup-input");
   const say = (msg, bad) => { status.textContent = msg; status.classList.toggle("bad", !!bad); };
 
   function askPassword(msg) {
-    pwForm.hidden = false; setupForm.hidden = true;
+    pwForm.hidden = false;
     pwInput.value = ""; pwInput.focus();
     say(msg || "", !!msg);
   }
@@ -43,25 +41,6 @@
     else say("Photo uploads aren't set up yet. Ask whoever runs the cookbook.", true);
   });
   box.querySelector(".pw-cancel").addEventListener("click", () => { pwForm.hidden = true; say(""); });
-
-  box.querySelector(".key-link").addEventListener("click", () => {
-    setupForm.hidden = false; pwForm.hidden = true;
-    setupInput.value = ""; setupInput.focus(); say("");
-  });
-  box.querySelector(".setup-cancel").addEventListener("click", () => { setupForm.hidden = true; });
-  setupForm.addEventListener("submit", async e => {
-    e.preventDefault();
-    const token = setupInput.value.trim();
-    if (!token) return;
-    const btn = setupForm.querySelector('button[type="submit"]');
-    btn.disabled = true; say("Saving…");
-    try {
-      await K.setupShared(token);
-      setupForm.hidden = true;
-      say("Done! Family can now add photos and comments with just the cookbook password.");
-    } catch (err) { say(err.message, true); }
-    finally { btn.disabled = false; }
-  });
 
   async function shrink(file) {
     let src;

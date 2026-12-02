@@ -1,6 +1,19 @@
 ---
 layout: default
 ---
+<button class="gear-btn" id="gear-btn" type="button" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<section class="settings-panel" id="settings-panel" hidden>
+  <h2>Settings</h2>
+  <form class="setup-form" id="setup-form">
+    <h3>Upload key (owner)</h3>
+    <p class="key-help">Paste your GitHub key here once. The site locks it with the cookbook password so family can add photos and comments without it. Do this again whenever the key expires.</p>
+    <label id="setup-pw-row" hidden>Cookbook password <input class="setup-input" id="setup-pw" type="password" autocomplete="current-password"></label>
+    <label>GitHub key <input class="setup-input" id="setup-key" type="password" autocomplete="off" placeholder="Paste the GitHub key here"></label>
+    <button type="submit">Save for everyone</button>
+    <button class="setup-cancel" id="setup-close" type="button">Close</button>
+    <p class="photo-status" id="setup-status" role="status"></p>
+  </form>
+</section>
 <section class="intro">
   <h1>{{ site.title }}</h1>
   <p>{{ site.description }}</p>
@@ -47,3 +60,6 @@ layout: default
 <p id="empty" class="empty" hidden>No recipes match that search — maybe it's time someone wrote it down!</p>
 
 <script src="{{ '/assets/search.js' | relative_url }}"></script>
+<script>window.STILLWAGON_KEY_URL = "{{ '/assets/upload-key.json' | relative_url }}";</script>
+<script src="{{ '/assets/family-key.js' | relative_url }}"></script>
+<script src="{{ '/assets/settings.js' | relative_url }}"></script>
