@@ -124,6 +124,23 @@
     return { ok: true };
   }
 
+  /* Read a text file from the repo (fresh, not the published copy). */
+  async function read(path) {
+    const got = await get();
+    if (!got.token) return got;
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BRANCH}`, {
+      headers: { Authorization: `Bearer ${got.token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      cache: "no-store"
+    });
+    if (res.status === 401 || res.status === 403) {
+      rejected();
+      throw new Error("Uploads aren't working right now. The upload key needs renewing.");
+    }
+    if (!res.ok) throw new Error(`Couldn't open the recipe (GitHub error ${res.status}). Try again.`);
+    const file = await res.json();
+    return { ok: true, text: new TextDecoder().decode(unb64(file.content.replace(/\s/g, ""))) };
+  }
+
   /* Create or replace a file (base64 content), whether or not it exists yet. */
   async function write(path, base64, message) {
     const got = await get();
@@ -147,5 +164,5 @@
   /* True when this device can probably upload without asking anything (checked instantly). */
   const hasAccess = () => !!(load(OWN_KEY_STORE) || load(PW_STORE));
 
-  window.StillwagonKey = { get, put, update, write, setPassword, setupShared, hasAccess };
+  window.StillwagonKey = { get, put, update, write, read, setPassword, setupShared, hasAccess };
 })();

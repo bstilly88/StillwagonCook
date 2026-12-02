@@ -9,6 +9,9 @@ layout: default
   <h1>{{ page.title }}</h1>
   {% if page.edition %}<p class="edition{% if page.edition contains '2.0' %} new{% endif %}">{{ page.edition }}</p>{% endif %}
   {% if page.from %}<p class="from">From the kitchen of <strong>{{ page.from }}</strong></p>{% endif %}
+  {% assign all_cats = site.recipes | map: "category" | uniq | sort | join: "|" %}
+  <button class="edit-recipe-btn" type="button" hidden>✏️ Edit recipe</button>
+  <form class="recipe-editor" hidden data-file="{{ page.path }}" data-cats="{{ all_cats | escape }}"></form>
 
   {% if page.serves or page.time %}
   <ul class="meta">
@@ -93,3 +96,4 @@ layout: default
 <script src="{{ '/assets/photos.js' | relative_url }}"></script>
 <script src="{{ '/assets/comments.js' | relative_url }}"></script>
 <script src="{{ '/assets/print.js' | relative_url }}"></script>
+<script src="{{ '/assets/admin.js' | relative_url }}"></script>

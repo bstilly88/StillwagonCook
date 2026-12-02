@@ -13,6 +13,17 @@ layout: default
     <button class="setup-cancel" id="setup-close" type="button">Close</button>
     <p class="photo-status" id="setup-status" role="status"></p>
   </form>
+  <div class="admin-box">
+    <h3>Admin mode</h3>
+    <p class="key-help">Turn on to show an Edit button on every recipe. Stays on for this device until you turn it off.</p>
+    <button class="admin-toggle" id="admin-toggle" type="button" role="switch" aria-checked="false"><span class="switch" aria-hidden="true"></span><span id="admin-label">Off</span></button>
+    <form class="admin-pw-form" id="admin-pw-form" hidden>
+      <label>Admin password <input class="setup-input" id="admin-pw" type="password" autocomplete="off"></label>
+      <button type="submit">Turn on</button>
+      <button class="setup-cancel" id="admin-pw-cancel" type="button">Cancel</button>
+    </form>
+    <p class="photo-status" id="admin-status" role="status"></p>
+  </div>
 </section>
 <section class="intro">
   <h1>{{ site.title }}</h1>
@@ -63,3 +74,4 @@ layout: default
 <script>window.STILLWAGON_KEY_URL = "{{ '/assets/upload-key.json' | relative_url }}";</script>
 <script src="{{ '/assets/family-key.js' | relative_url }}"></script>
 <script src="{{ '/assets/settings.js' | relative_url }}"></script>
+<script src="{{ '/assets/admin.js' | relative_url }}"></script>
