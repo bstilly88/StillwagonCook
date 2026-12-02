@@ -101,8 +101,31 @@
     return { ok: true };
   }
 
+  /* Read a text file from the repo, change it, and save it back. */
+  async function update(path, change, message) {
+    const got = await get();
+    if (!got.token) return got;
+    const headers = { Authorization: `Bearer ${got.token}`, Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" };
+    const cur = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BRANCH}`, { headers, cache: "no-store" });
+    if (cur.status === 401 || cur.status === 403) {
+      rejected();
+      throw new Error("Uploads aren't working right now. Let whoever runs the cookbook know the upload key needs renewing.");
+    }
+    if (!cur.ok) throw new Error(`Couldn't open the recipe (GitHub error ${cur.status}). Try again.`);
+    const file = await cur.json();
+    const text = new TextDecoder().decode(unb64(file.content.replace(/\s/g, "")));
+    const next = new TextEncoder().encode(change(text));
+    let bin = ""; next.forEach(b => { bin += String.fromCharCode(b); });
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+      method: "PUT", headers, body: JSON.stringify({ message, content: btoa(bin), branch: BRANCH, sha: file.sha })
+    });
+    if (!res.ok) throw new Error(`Couldn't save it (GitHub error ${res.status}). Try again.`);
+    return { ok: true };
+  }
+
   /* True when this device can probably upload without asking anything (checked instantly). */
   const hasAccess = () => !!(load(OWN_KEY_STORE) || load(PW_STORE));
 
-  window.StillwagonKey = { get, put, setPassword, setupShared, hasAccess };
+  window.StillwagonKey = { get, put, update, setPassword, setupShared, hasAccess };
 })();

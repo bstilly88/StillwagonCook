@@ -25,6 +25,8 @@ collections:
     permalink: /recipes/:name/
   comments:
     output: false
+  photo_notes:
+    output: false
 
 defaults:
   - scope:

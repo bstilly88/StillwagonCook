@@ -44,9 +44,9 @@ layout: default
     {% capture haystack %}{{ r.title }} {{ r.from }} {{ r.category }} {{ r.content | strip_html }}{% endcapture %}
     <li class="card" data-cat="{{ r.category | slugify }}" data-tags="{{ r.tags | join: ' ' | downcase }}" data-search="{{ haystack | strip_newlines | downcase | escape }}">
       <a href="{{ r.url | relative_url }}">
+        <h3 class="card-title">{{ r.title }}</h3>
         {% if r.image %}<img src="{{ r.image | relative_url }}" alt="" loading="lazy">{% endif %}
         <div class="card-text">
-          <h3>{{ r.title }}</h3>
           {% if r.from %}<p class="from">{{ r.from }}</p>{% endif %}
           {% if r.tags contains 'Garden' %}<p class="tag-garden">🌱 Garden</p>{% endif %}
           {% if r.edition contains '2.0' %}<p class="edition new">New</p>{% endif %}

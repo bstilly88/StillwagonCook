@@ -304,3 +304,43 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
 .setup-form label { margin-top: 10px; }
 .setup-form label[hidden] { display: none; }
 @media print { .gear-btn, .settings-panel { display: none; } }
+
+/* Photo name and comment */
+.photo-grid { align-items: start; }
+.photo-card { margin: 0; }
+.photo-card figcaption { margin-top: 6px; font-size: .9rem; line-height: 1.35; overflow-wrap: anywhere; }
+.photo-card figcaption strong { display: block; }
+.photo-card figcaption span { color: var(--muted); }
+.photo-form { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.photo-form[hidden] { display: none; }
+.photo-preview { display: block; max-width: 100%; max-height: 260px; border-radius: 10px; margin-bottom: 12px; }
+.photo-form label { display: block; font-weight: 600; margin-bottom: 10px; }
+.photo-form .optional { font-weight: 400; color: var(--muted); font-size: .9rem; }
+.photo-form input, .photo-form textarea {
+  display: block; width: 100%; margin-top: 6px; font: inherit; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
+}
+.photo-form button {
+  margin-top: 4px; font: inherit; padding: 10px 20px; cursor: pointer;
+  background: var(--accent); border: 1px solid var(--accent); color: #fff; border-radius: 999px;
+}
+.photo-form .photo-cancel { background: none; color: var(--accent); }
+.photo-form button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 600px) {
+  .photo-grid { grid-template-columns: 1fr; gap: 16px; }
+  .photo-grid a { aspect-ratio: 4 / 3; }
+  .photo-card figcaption { font-size: 1rem; }
+}
+
+/* Choose recipe card photo */
+.cover-btn {
+  display: inline-block; margin-top: 6px; padding: 3px 10px; font: inherit; font-size: .8rem; cursor: pointer;
+  background: #fff; color: var(--accent); border: 1px solid var(--accent-soft); border-radius: 999px;
+}
+.cover-btn.on { background: var(--accent-soft); border-color: var(--accent-soft); cursor: default; font-weight: 600; }
+.cover-btn:disabled { opacity: .6; cursor: wait; }
+
+/* Card title above the photo */
+.card h3.card-title { margin: 0; padding: 14px 18px 12px; }
+.card-text { padding-top: 12px; }
+.card-text:empty { display: none; }
