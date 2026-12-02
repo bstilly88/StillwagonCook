@@ -3,6 +3,7 @@ title: "Oreo Pudding Pie"
 from: "Brittany Robinault"
 category: "Desserts"
 edition: "Stillwagon Cook 2.0"
+image: "/assets/photos/family/oreo-pudding-pie/20261201-221201-16qi.jpg"
 ---
 
 > This is Aubrey’s favorite, and she’s really great at making it too!
