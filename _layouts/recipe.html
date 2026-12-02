@@ -48,14 +48,20 @@ layout: default
     <p class="photo-empty"{% if family_photos.size > 0 %} hidden{% endif %}>No family photos yet. Made this one? Share yours!</p>
     <button class="add-photo-btn" type="button">📷 Add a photo</button>
     <input class="photo-input visually-hidden" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
-    <form class="key-form" hidden>
-      <label>Family upload key <input class="key-input" type="password" autocomplete="off" placeholder="Paste the key here"></label>
-      <p class="key-help">You only need this once on each phone or computer. Ask whoever runs the cookbook for the key.</p>
-      <button type="submit">Save key</button>
-      <button class="key-cancel" type="button">Cancel</button>
+    <form class="pw-form" hidden>
+      <label>Cookbook password <input class="pw-input" type="password" autocomplete="current-password" placeholder="Same password as the lock screen"></label>
+      <p class="key-help">You only need this once on each phone or computer.</p>
+      <button type="submit">Continue</button>
+      <button class="pw-cancel" type="button">Cancel</button>
+    </form>
+    <form class="setup-form" hidden>
+      <label>GitHub key <input class="setup-input" type="password" autocomplete="off" placeholder="Paste the GitHub key here"></label>
+      <p class="key-help">For whoever runs the cookbook. This locks your GitHub key inside the site with the cookbook password, so family can add photos and comments without it.</p>
+      <button type="submit">Save for everyone</button>
+      <button class="setup-cancel" type="button">Cancel</button>
     </form>
     <p class="photo-status" role="status"></p>
-    <button class="key-link" type="button">Change upload key</button>
+    <button class="key-link" type="button">Set up uploads (owner)</button>
   </section>
 
   {% assign recipe_comments = site.comments | where: "recipe", page.slug | sort: "date" %}
@@ -69,9 +75,9 @@ layout: default
     <form class="comment-form" hidden>
       <label>Your name <input class="comment-name" type="text" maxlength="60" autocomplete="name" required></label>
       <label>Comment <textarea class="comment-body" rows="4" maxlength="2000" required></textarea></label>
-      <div class="comment-key" hidden>
-        <label>Family upload key <input class="comment-key-input" type="password" autocomplete="off" placeholder="Paste the key here"></label>
-        <p class="key-help">You only need this once on each phone or computer. It's the same key used for photos.</p>
+      <div class="comment-pw" hidden>
+        <label>Cookbook password <input class="comment-pw-input" type="password" autocomplete="current-password" placeholder="Same password as the lock screen"></label>
+        <p class="key-help">You only need this once on each phone or computer.</p>
       </div>
       <button type="submit">Post comment</button>
       <button class="comment-cancel" type="button">Cancel</button>
@@ -83,5 +89,7 @@ layout: default
 </article>
 <script src="{{ '/assets/grams.js' | relative_url }}"></script>
 <script src="{{ '/assets/scale.js' | relative_url }}"></script>
+<script>window.STILLWAGON_KEY_URL = "{{ '/assets/upload-key.json' | relative_url }}";</script>
+<script src="{{ '/assets/family-key.js' | relative_url }}"></script>
 <script src="{{ '/assets/photos.js' | relative_url }}"></script>
 <script src="{{ '/assets/comments.js' | relative_url }}"></script>

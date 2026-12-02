@@ -60,22 +60,21 @@ In the repo, go to **Settings → Collaborators → Add people** and invite them
 
 Delete the three sample recipes in `_recipes/` once you've added real ones.
 
-## Family photos
+## Family photos and comments
 
-Every recipe page has a **Family photos** section with an **📷 Add a photo** button. Photos are shrunk on the phone or computer, then saved straight into `assets/photos/family/<recipe-name>/` and show up for everyone a minute or two later.
+Every recipe page has **📷 Add a photo** and **💬 Add a comment**. Anyone who knows the cookbook password can use them; there's no GitHub key to enter. Photos are shrunk on the phone or computer and saved to `assets/photos/family/<recipe-name>/`; comments are small files in `_comments/`. Both show up for everyone a minute or two later. Delete the file to remove one.
 
-Uploading needs a **family upload key** (entered once per device, and saved only in that browser):
+**How it works:** a GitHub key is stored in `assets/upload-key.json`, encrypted with the cookbook password. The site unlocks it with the password the visitor typed at the lock screen. Anyone who knows the password could, with some effort, use that key to change files in this repository, and git history keeps every earlier version.
 
-1. On GitHub, go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+**Setting up or renewing the key (owner, once):**
+
+1. On GitHub, open **github.com/settings/personal-access-tokens/new** in a web browser.
 2. Name it `Stillwagon Cook photos`, pick an expiration, and under **Repository access** choose **Only select repositories → StillwagonCook**.
-3. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**. Leave everything else alone.
-4. Click **Generate token** and copy it. That's the family upload key. Share it only with family.
+3. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**.
+4. Click **Generate token** and copy it.
+5. On the cookbook site, open any recipe, tap **Set up uploads (owner)** under the photos, paste the key, and tap **Save for everyone**.
 
-Anyone with the key can change files in this repository, so if it ever gets out, delete the token on GitHub and make a new one. To remove a photo, delete its file from `assets/photos/family/`.
-
-## Comments
-
-Under the photos, every recipe has **💬 Add a comment**. People type their name and a comment; it posts with the same family upload key as photos (entered once per device) and shows up for everyone a minute or two later. Each comment is a small file in the `_comments` folder; delete the file to remove a comment.
+When the key expires, uploads stop with a message to renew it: make a new key and repeat step 5. If the site password changes, repeat step 5 too.
 
 ## Password
 

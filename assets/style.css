@@ -206,20 +206,20 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 20px 60px; }
 .photo-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo-empty { color: var(--muted); margin: 0 0 4px; }
 .photo-empty[hidden] { display: none; }
-.add-photo-btn, .key-form button {
+.add-photo-btn, .key-form button, .pw-form button, .setup-form button {
   margin-top: 12px; font: inherit; padding: 10px 20px; cursor: pointer;
   background: var(--accent); border: 1px solid var(--accent); color: #fff; border-radius: 999px;
 }
 .add-photo-btn:disabled { opacity: .6; cursor: wait; }
-.key-form { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
-.key-form[hidden] { display: none; }
-.key-form label { display: block; font-weight: 600; }
-.key-input {
+.key-form, .pw-form, .setup-form { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.key-form[hidden], .pw-form[hidden], .setup-form[hidden] { display: none; }
+.key-form label, .pw-form label, .setup-form label { display: block; font-weight: 600; }
+.key-input, .pw-input, .setup-input {
   display: block; width: 100%; margin-top: 6px; font: inherit; padding: 8px 10px;
   border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
 }
 .key-help { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
-.key-form .key-cancel { background: none; color: var(--accent); }
+.key-form .key-cancel, .pw-form .pw-cancel, .setup-form .setup-cancel { background: none; color: var(--accent); }
 .photo-status { margin: 10px 0 0; font-weight: 600; color: var(--accent); }
 .photo-status:empty { display: none; }
 .photo-status.bad { color: #a12a1a; }
@@ -271,7 +271,7 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
 .comment-form .comment-cancel { background: none; color: var(--accent); }
 .comment-form button:disabled { opacity: .6; cursor: wait; }
 .comment-form { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
-.comment-form[hidden], .comment-key[hidden] { display: none; }
+.comment-form[hidden], .comment-pw[hidden] { display: none; }
 .comment-form label { display: block; font-weight: 600; margin-bottom: 10px; }
 .comment-form input, .comment-form textarea {
   display: block; width: 100%; margin-top: 6px; font: inherit; padding: 8px 10px;

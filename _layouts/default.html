@@ -38,7 +38,7 @@
         var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(guess));
         var hex = Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
         if (hex === HASH) {
-          try { localStorage.setItem("stillwagon.unlocked", "1"); } catch (_) {}
+          try { localStorage.setItem("stillwagon.unlocked", "1"); localStorage.setItem("stillwagon.pw", guess); } catch (_) {}
           document.documentElement.classList.remove("locked");
         } else {
           document.getElementById("lock-error").textContent = "That's not it. Try again.";

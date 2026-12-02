@@ -1,14 +1,10 @@
-/* Family photos: anyone with the family upload key can add a photo to a recipe.
-   The photo is shrunk in the browser, then committed straight to the repo with the
-   GitHub API (same approach as Reverie). The key is saved only in this browser. */
+/* Family photos: anyone who knows the cookbook password can add a photo to a recipe.
+   The photo is shrunk in the browser, then saved to the repo through family-key.js. */
 (function () {
-  const REPO = "bstilly88/StillwagonCook";
-  const BRANCH = "main";
-  const KEY_STORE = "stillwagon.uploadkey";
   const MAX_SIDE = 1600;
-
   const box = document.querySelector(".family-photos");
-  if (!box) return;
+  if (!box || !window.StillwagonKey) return;
+  const K = window.StillwagonKey;
   const slug = box.dataset.slug;
   const title = box.dataset.title;
   const grid = box.querySelector(".photo-grid");
@@ -16,39 +12,56 @@
   const addBtn = box.querySelector(".add-photo-btn");
   const input = box.querySelector(".photo-input");
   const status = box.querySelector(".photo-status");
-  const keyForm = box.querySelector(".key-form");
-  const keyInput = box.querySelector(".key-input");
-  const keyLink = box.querySelector(".key-link");
-
-  const getKey = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch (_) { return ""; } };
-  const setKey = k => { try { k ? localStorage.setItem(KEY_STORE, k) : localStorage.removeItem(KEY_STORE); } catch (_) {} };
+  const pwForm = box.querySelector(".pw-form");
+  const pwInput = box.querySelector(".pw-input");
+  const setupForm = box.querySelector(".setup-form");
+  const setupInput = box.querySelector(".setup-input");
   const say = (msg, bad) => { status.textContent = msg; status.classList.toggle("bad", !!bad); };
-  let pendingUpload = false;
 
-  function showKeyForm(msg) {
-    keyForm.hidden = false;
-    keyInput.value = "";
-    keyInput.focus();
-    if (msg) say(msg, true);
+  function askPassword(msg) {
+    pwForm.hidden = false; setupForm.hidden = true;
+    pwInput.value = ""; pwInput.focus();
+    say(msg || "", !!msg);
   }
 
+  /* Open the photo picker right away (phones only allow it straight from a tap);
+     the key itself is unlocked after a photo is chosen. */
   addBtn.addEventListener("click", () => {
-    if (!getKey()) { pendingUpload = true; showKeyForm(); return; }
-    input.click();
+    say("");
+    if (K.hasAccess()) input.click();
+    else askPassword();
   });
 
-  keyLink.addEventListener("click", () => { pendingUpload = false; showKeyForm(); });
-
-  keyForm.addEventListener("submit", e => {
+  pwForm.addEventListener("submit", async e => {
     e.preventDefault();
-    const k = keyInput.value.trim();
-    if (!k) return;
-    setKey(k);
-    keyForm.hidden = true;
-    say("Upload key saved on this device.");
-    if (pendingUpload) { pendingUpload = false; input.click(); }
+    if (!pwInput.value.trim()) return;
+    K.setPassword(pwInput.value);
+    const got = await K.get();
+    if (got.need === "password") { askPassword("That password didn't work. Try again."); return; }
+    pwForm.hidden = true;
+    if (got.token) say("Thanks! Now tap Add a photo.");
+    else say("Photo uploads aren't set up yet. Ask whoever runs the cookbook.", true);
   });
-  box.querySelector(".key-cancel").addEventListener("click", () => { keyForm.hidden = true; pendingUpload = false; });
+  box.querySelector(".pw-cancel").addEventListener("click", () => { pwForm.hidden = true; say(""); });
+
+  box.querySelector(".key-link").addEventListener("click", () => {
+    setupForm.hidden = false; pwForm.hidden = true;
+    setupInput.value = ""; setupInput.focus(); say("");
+  });
+  box.querySelector(".setup-cancel").addEventListener("click", () => { setupForm.hidden = true; });
+  setupForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const token = setupInput.value.trim();
+    if (!token) return;
+    const btn = setupForm.querySelector('button[type="submit"]');
+    btn.disabled = true; say("Saving…");
+    try {
+      await K.setupShared(token);
+      setupForm.hidden = true;
+      say("Done! Family can now add photos and comments with just the cookbook password.");
+    } catch (err) { say(err.message, true); }
+    finally { btn.disabled = false; }
+  });
 
   async function shrink(file) {
     let src;
@@ -61,57 +74,36 @@
         img.src = URL.createObjectURL(file);
       });
     }
-    const w = src.width, h = src.height;
-    const scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+    const scale = Math.min(1, MAX_SIDE / Math.max(src.width, src.height));
     const canvas = document.createElement("canvas");
-    canvas.width = Math.round(w * scale);
-    canvas.height = Math.round(h * scale);
+    canvas.width = Math.round(src.width * scale);
+    canvas.height = Math.round(src.height * scale);
     canvas.getContext("2d").drawImage(src, 0, 0, canvas.width, canvas.height);
     return new Promise((ok, fail) => canvas.toBlob(b => b ? ok(b) : fail(new Error("Couldn't prepare the photo.")), "image/jpeg", 0.85));
   }
 
-  function toBase64(blob) {
-    return new Promise((ok, fail) => {
-      const r = new FileReader();
-      r.onload = () => ok(String(r.result).split(",")[1]);
-      r.onerror = () => fail(new Error("Couldn't read the photo."));
-      r.readAsDataURL(blob);
-    });
-  }
+  const toBase64 = blob => new Promise((ok, fail) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(",")[1]);
+    r.onerror = () => fail(new Error("Couldn't read the photo."));
+    r.readAsDataURL(blob);
+  });
 
   function fileName() {
     const d = new Date(), p = n => String(n).padStart(2, "0");
-    const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
-    return `${stamp}-${Math.random().toString(36).slice(2, 6)}.jpg`;
+    return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${Math.random().toString(36).slice(2, 6)}.jpg`;
   }
 
   input.addEventListener("change", async () => {
     const file = input.files[0];
     input.value = "";
     if (!file) return;
-    const key = getKey();
-    if (!key) { showKeyForm(); return; }
     addBtn.disabled = true;
     say("Uploading your photo…");
     try {
       const blob = await shrink(file);
-      const path = `assets/photos/family/${slug}/${fileName()}`;
-      const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${key}`,
-          Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ message: `Add family photo to ${title}`, content: await toBase64(blob), branch: BRANCH })
-      });
-      if (res.status === 401 || res.status === 403 || res.status === 404) {
-        setKey("");
-        showKeyForm("That upload key didn't work. Check it and try again.");
-        return;
-      }
-      if (!res.ok) throw new Error(`Couldn't upload the photo (GitHub error ${res.status}). Try again.`);
+      const r = await K.put(`assets/photos/family/${slug}/${fileName()}`, await toBase64(blob), `Add family photo to ${title}`);
+      if (!r.ok) { if (r.need === "password") askPassword(); else say("Photo uploads aren't set up yet.", true); return; }
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.target = "_blank";

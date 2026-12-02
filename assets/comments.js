@@ -1,14 +1,12 @@
-/* Comments: anyone with the family upload key can leave a comment with their name.
+/* Comments: anyone who knows the cookbook password can leave a comment with their name.
    Each comment is saved as its own small file in _comments/ through the GitHub API,
    the same way photos are, so two people commenting at once never clash. */
 (function () {
-  const REPO = "bstilly88/StillwagonCook";
-  const BRANCH = "main";
-  const KEY_STORE = "stillwagon.uploadkey";
   const NAME_STORE = "stillwagon.name";
+  const K = window.StillwagonKey;
 
   const box = document.querySelector(".family-comments");
-  if (!box) return;
+  if (!box || !K) return;
   const slug = box.dataset.slug;
   const title = box.dataset.title;
   const list = box.querySelector(".comment-list");
@@ -17,8 +15,8 @@
   const form = box.querySelector(".comment-form");
   const nameIn = box.querySelector(".comment-name");
   const bodyIn = box.querySelector(".comment-body");
-  const keyRow = box.querySelector(".comment-key");
-  const keyIn = box.querySelector(".comment-key-input");
+  const pwRow = box.querySelector(".comment-pw");
+  const pwIn = box.querySelector(".comment-pw-input");
   const postBtn = form.querySelector('button[type="submit"]');
   const status = box.querySelector(".comment-status");
 
@@ -29,7 +27,7 @@
   addBtn.addEventListener("click", () => {
     form.hidden = false;
     addBtn.hidden = true;
-    keyRow.hidden = !!load(KEY_STORE);
+    pwRow.hidden = K.hasAccess();
     nameIn.value = nameIn.value || load(NAME_STORE);
     (nameIn.value ? bodyIn : nameIn).focus();
     say("");
@@ -70,9 +68,10 @@
     e.preventDefault();
     const name = nameIn.value.trim(), text = bodyIn.value.trim();
     if (!name || !text) return;
-    if (!keyRow.hidden && keyIn.value.trim()) save(KEY_STORE, keyIn.value.trim());
-    const key = load(KEY_STORE);
-    if (!key) { keyRow.hidden = false; keyIn.focus(); say("Paste the family upload key to post.", true); return; }
+    if (!pwRow.hidden) {
+      if (!pwIn.value.trim()) { pwIn.focus(); say("Enter the cookbook password to post.", true); return; }
+      K.setPassword(pwIn.value);
+    }
     save(NAME_STORE, name);
     postBtn.disabled = true;
     say("Posting…");
@@ -81,27 +80,17 @@
     const path = `_comments/${slug}-${stamp}-${Math.random().toString(36).slice(2, 6)}.md`;
     const file = `---\nrecipe: ${JSON.stringify(slug)}\nname: ${JSON.stringify(name)}\ndate: ${yamlDate(d)}\ntext: ${JSON.stringify(text)}\n---\n`;
     try {
-      const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${key}`,
-          Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ message: `Comment from ${name} on ${title}`, content: toBase64(file), branch: BRANCH })
-      });
-      if (res.status === 401 || res.status === 403 || res.status === 404) {
-        save(KEY_STORE, "");
-        keyRow.hidden = false;
-        keyIn.value = "";
-        keyIn.focus();
-        say("That upload key didn't work. Check it and try again.", true);
+      const r = await K.put(path, toBase64(file), `Comment from ${name} on ${title}`);
+      if (!r.ok) {
+        if (r.need === "password") {
+          pwRow.hidden = false; pwIn.value = ""; pwIn.focus();
+          say("That password didn't work. Try again.", true);
+        } else say("Comments aren't set up yet. Ask whoever runs the cookbook.", true);
         return;
       }
-      if (!res.ok) throw new Error(`Couldn't post the comment (GitHub error ${res.status}). Try again.`);
       showComment(name, text, d);
       bodyIn.value = "";
+      pwRow.hidden = true;
       form.hidden = true;
       addBtn.hidden = false;
       say("Comment posted! Everyone will see it in a minute or two.");
