@@ -1,7 +1,6 @@
 ---
 title: "Big Mac Cake"
 from: "Sandy Baluch"
-image: "/assets/photos/big-mac-cake.jpg"
 category: "Desserts"
 serves: "18–20"
 edition: "Stillwagon Cook: Original Recipe"

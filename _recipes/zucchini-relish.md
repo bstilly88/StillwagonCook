@@ -1,7 +1,6 @@
 ---
 title: "Zucchini Relish"
 from: "Rachel Stillwagon"
-image: "/assets/photos/zucchini-relish.jpg"
 category: "Appetizers"
 tags: ["Garden"]
 ---
