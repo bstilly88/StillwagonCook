@@ -3,6 +3,7 @@ title: "Classy Cheese Ball"
 from: "Shari Twigg"
 category: "Appetizers"
 edition: "Stillwagon Cook: Original Recipe"
+image: "/assets/photos/family/classy-cheese-ball/20261201-193742-fwsc.jpg"
 ---
 
 > This is one of Aunt Sue's many delicious recipes she has brought to Grandma's house on occasion.
