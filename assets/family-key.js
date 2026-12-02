@@ -124,8 +124,28 @@
     return { ok: true };
   }
 
+  /* Create or replace a file (base64 content), whether or not it exists yet. */
+  async function write(path, base64, message) {
+    const got = await get();
+    if (!got.token) return got;
+    const headers = { Authorization: `Bearer ${got.token}`, Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" };
+    let sha;
+    const cur = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BRANCH}`, { headers, cache: "no-store" });
+    if (cur.status === 401 || cur.status === 403) {
+      rejected();
+      throw new Error("Uploads aren't working right now. Let whoever runs the cookbook know the upload key needs renewing.");
+    }
+    if (cur.ok) sha = (await cur.json()).sha;
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+      method: "PUT", headers, body: JSON.stringify({ message, content: base64, branch: BRANCH, sha })
+    });
+    if (!res.ok) throw new Error(`Couldn't save it (GitHub error ${res.status}). Try again.`);
+    return { ok: true };
+  }
+
   /* True when this device can probably upload without asking anything (checked instantly). */
   const hasAccess = () => !!(load(OWN_KEY_STORE) || load(PW_STORE));
 
-  window.StillwagonKey = { get, put, update, setPassword, setupShared, hasAccess };
+  window.StillwagonKey = { get, put, update, write, setPassword, setupShared, hasAccess };
 })();

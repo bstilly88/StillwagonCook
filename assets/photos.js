@@ -124,6 +124,59 @@
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${sign}${pad(Math.floor(a / 60))}${pad(a % 60)}`;
   }
 
+  function noteFile(photoPath) {
+    const base = photoPath.split("/").pop().replace(/\.jpg$/i, "");
+    return `_photo_notes/${slug}-${base}.md`;
+  }
+  function noteText(photoPath, name, text) {
+    return `---\nrecipe: ${JSON.stringify(slug)}\nphoto: ${JSON.stringify(photoPath)}\n${name ? `name: ${JSON.stringify(name)}\n` : ""}date: ${yamlDate(new Date())}\n${text ? `text: ${JSON.stringify(text)}\n` : ""}---\n`;
+  }
+  function setCaption(fig, name, text) {
+    fig.dataset.name = name; fig.dataset.text = text;
+    let cap = fig.querySelector("figcaption");
+    if (!cap) { cap = document.createElement("figcaption"); fig.insertBefore(cap, fig.querySelector(".edit-photo-btn")); }
+    cap.textContent = "";
+    if (name) { const b = document.createElement("strong"); b.textContent = name; cap.appendChild(b); }
+    if (text) { const sp = document.createElement("span"); sp.textContent = text; cap.appendChild(sp); }
+  }
+
+  /* Edit name & comment on a photo that's already up. */
+  grid.addEventListener("click", e => {
+    const btn = e.target.closest(".edit-photo-btn");
+    if (!btn) return;
+    const fig = btn.closest(".photo-card");
+    if (fig.querySelector(".caption-form")) return;
+    if (!K.hasAccess()) { askPassword(); return; }
+    const f = document.createElement("form");
+    f.className = "caption-form";
+    f.innerHTML = '<label>Name <input class="cap-name" type="text" maxlength="60"></label>' +
+      '<label>Comment <textarea class="cap-text" rows="3" maxlength="500"></textarea></label>' +
+      '<button type="submit">Save</button> <button class="cap-cancel" type="button">Cancel</button>';
+    f.querySelector(".cap-name").value = fig.dataset.name || "";
+    f.querySelector(".cap-text").value = fig.dataset.text || "";
+    btn.hidden = true;
+    fig.appendChild(f);
+    f.querySelector(".cap-name").focus();
+    const done = () => { f.remove(); btn.hidden = false; };
+    f.querySelector(".cap-cancel").addEventListener("click", done);
+    f.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const name = f.querySelector(".cap-name").value.trim(), text = f.querySelector(".cap-text").value.trim();
+      const save = f.querySelector('button[type="submit"]');
+      save.disabled = true;
+      say("Saving…");
+      try {
+        const r = await K.write(noteFile(fig.dataset.path), toText64(noteText(fig.dataset.path, name, text)), `Edit photo caption on ${title}`);
+        if (!r.ok) { if (r.need === "password") askPassword(); else say("Uploads aren't set up yet.", true); return; }
+        setCaption(fig, name, text);
+        done();
+        say("Saved! Everyone will see the change in a minute or two.");
+      } catch (err) {
+        say(err.message || "Something went wrong. Try again.", true);
+      } finally { save.disabled = false; }
+    });
+  });
+
   function closeForm() {
     photoForm.hidden = true;
     if (preview.src) URL.revokeObjectURL(preview.src);
@@ -161,8 +214,7 @@
       const r = await K.put(path, await toBase64(blob), `Add family photo to ${title}${name ? ` from ${name}` : ""}`);
       if (!r.ok) { if (r.need === "password") askPassword(); else say("Photo uploads aren't set up yet.", true); return; }
       if (name || text) {
-        const note = `---\nrecipe: ${JSON.stringify(slug)}\nphoto: ${JSON.stringify("/" + path)}\n${name ? `name: ${JSON.stringify(name)}\n` : ""}date: ${yamlDate(new Date())}\n${text ? `text: ${JSON.stringify(text)}\n` : ""}---\n`;
-        try { await K.put(`_photo_notes/${slug}-${fname.replace(/\.jpg$/, "")}.md`, toText64(note), `Add note to family photo on ${title}`); }
+        try { await K.put(noteFile("/" + path), toText64(noteText("/" + path, name, text)), `Add note to family photo on ${title}`); }
         catch (_) { say("Photo added, but the name and comment didn't save.", true); }
       }
       const fig = document.createElement("figure");
@@ -178,12 +230,11 @@
       const cb = document.createElement("button");
       cb.type = "button"; cb.className = "cover-btn"; cb.dataset.path = "/" + path; cb.textContent = "Use for recipe card";
       fig.appendChild(cb);
-      if (name || text) {
-        const cap = document.createElement("figcaption");
-        if (name) { const s = document.createElement("strong"); s.textContent = name; cap.appendChild(s); }
-        if (text) { const sp = document.createElement("span"); sp.textContent = text; cap.appendChild(sp); }
-        fig.appendChild(cap);
-      }
+      const eb = document.createElement("button");
+      eb.type = "button"; eb.className = "edit-photo-btn"; eb.textContent = "Edit name & comment";
+      fig.appendChild(eb);
+      fig.dataset.path = "/" + path;
+      setCaption(fig, name, text);
       grid.prepend(fig);
       empty.hidden = true;
       closeForm();
