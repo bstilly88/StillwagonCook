@@ -364,3 +364,16 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
 }
 .caption-form .cap-cancel { background: none; color: var(--accent); }
 @media print { .edit-photo-btn, .cover-btn { display: none; } }
+
+/* Add buttons sit quietly beside the section titles */
+.section-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--accent-soft);
+}
+.family-photos .section-head h2, .family-comments .section-head h2 { margin: 0; padding: 0; border: 0; }
+.section-head .add-photo-btn, .section-head .add-comment-btn {
+  margin: 0; padding: 4px 12px; font-size: .85rem; font-weight: 400;
+  background: transparent; color: var(--muted); border: 1px solid var(--line);
+}
+.section-head .add-photo-btn:hover, .section-head .add-comment-btn:hover { color: var(--accent); border-color: var(--accent-soft); }
+.section-head button[hidden] { display: none; }

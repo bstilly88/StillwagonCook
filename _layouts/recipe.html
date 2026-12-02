@@ -41,12 +41,11 @@ layout: default
   {% assign photo_dir = '/assets/photos/family/' | append: page.slug | append: '/' %}
   {% assign family_photos = site.static_files | where_exp: "f", "f.path contains photo_dir" | sort: "path" | reverse %}
   <section class="family-photos" data-slug="{{ page.slug }}" data-title="{{ page.title | escape }}" data-cover="{{ page.image }}" data-file="{{ page.path }}">
-    <h2>Family photos</h2>
+    <div class="section-head"><h2>Family photos</h2><button class="add-photo-btn" type="button">📷 Add a photo</button></div>
     <div class="photo-grid">
       {% for f in family_photos %}{% assign note = site.photo_notes | where: "photo", f.path | first %}<figure class="photo-card" data-path="{{ f.path }}" data-name="{{ note.name | escape }}" data-text="{{ note.text | escape }}"><a href="{{ f.path | relative_url }}" target="_blank"><img src="{{ f.path | relative_url }}" alt="Family photo of {{ page.title | escape }}" loading="lazy"></a><button class="cover-btn" type="button" data-path="{{ f.path }}">Use for recipe card</button><figcaption>{% if note.name %}<strong>{{ note.name | escape }}</strong>{% endif %}{% if note.text %}<span>{{ note.text | escape }}</span>{% endif %}</figcaption><button class="edit-photo-btn" type="button">Edit name &amp; comment</button></figure>{% endfor %}
     </div>
     <p class="photo-empty"{% if family_photos.size > 0 %} hidden{% endif %}>No family photos yet. Made this one? Share yours!</p>
-    <button class="add-photo-btn" type="button">📷 Add a photo</button>
     <input class="photo-input visually-hidden" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
     <form class="photo-form" hidden>
       <img class="photo-preview" alt="">
@@ -66,12 +65,11 @@ layout: default
 
   {% assign recipe_comments = site.comments | where: "recipe", page.slug | sort: "date" %}
   <section class="family-comments" data-slug="{{ page.slug }}" data-title="{{ page.title | escape }}">
-    <h2>Comments</h2>
+    <div class="section-head"><h2>Comments</h2><button class="add-comment-btn" type="button">💬 Add a comment</button></div>
     <ul class="comment-list">
       {% for c in recipe_comments %}<li class="comment"><p class="comment-head"><strong>{{ c.name | escape }}</strong> <span>{{ c.date | date: "%b %-d, %Y" }}</span></p><p class="comment-text">{{ c.text | escape | newline_to_br }}</p></li>{% endfor %}
     </ul>
     <p class="comment-empty"{% if recipe_comments.size > 0 %} hidden{% endif %}>No comments yet. Be the first!</p>
-    <button class="add-comment-btn" type="button">💬 Add a comment</button>
     <form class="comment-form" hidden>
       <label>Your name <input class="comment-name" type="text" maxlength="60" autocomplete="name" required></label>
       <label>Comment <textarea class="comment-body" rows="4" maxlength="2000" required></textarea></label>
