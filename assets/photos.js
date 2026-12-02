@@ -131,13 +131,18 @@
   function noteText(photoPath, name, text) {
     return `---\nrecipe: ${JSON.stringify(slug)}\nphoto: ${JSON.stringify(photoPath)}\n${name ? `name: ${JSON.stringify(name)}\n` : ""}date: ${yamlDate(new Date())}\n${text ? `text: ${JSON.stringify(text)}\n` : ""}---\n`;
   }
+  const PENCIL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   function setCaption(fig, name, text) {
     fig.dataset.name = name; fig.dataset.text = text;
-    let cap = fig.querySelector("figcaption");
-    if (!cap) { cap = document.createElement("figcaption"); fig.insertBefore(cap, fig.querySelector(".edit-photo-btn")); }
+    const meta = fig.querySelector(".photo-meta");
+    const cap = meta.querySelector("figcaption");
     cap.textContent = "";
-    if (name) { const b = document.createElement("strong"); b.textContent = name; cap.appendChild(b); }
-    if (text) { const sp = document.createElement("span"); sp.textContent = text; cap.appendChild(sp); }
+    const line = document.createElement("p");
+    line.className = "cap-line";
+    if (name) { const b = document.createElement("strong"); b.textContent = name; line.append(b, " "); }
+    const d = document.createElement("span"); d.className = "cap-date"; d.textContent = meta.dataset.date || ""; line.appendChild(d);
+    cap.appendChild(line);
+    if (text) { const sp = document.createElement("span"); sp.className = "cap-comment"; sp.textContent = text; cap.appendChild(sp); }
   }
 
   /* Edit name & comment on a photo that's already up. */
@@ -230,9 +235,16 @@
       const cb = document.createElement("button");
       cb.type = "button"; cb.className = "cover-btn"; cb.dataset.path = "/" + path; cb.textContent = "Use for recipe card";
       fig.appendChild(cb);
+      const meta = document.createElement("div");
+      meta.className = "photo-meta";
+      meta.dataset.date = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      meta.appendChild(document.createElement("figcaption"));
       const eb = document.createElement("button");
-      eb.type = "button"; eb.className = "edit-photo-btn"; eb.textContent = "Edit name & comment";
-      fig.appendChild(eb);
+      eb.type = "button"; eb.className = "edit-photo-btn";
+      eb.setAttribute("aria-label", "Edit name and comment"); eb.title = "Edit name and comment";
+      eb.innerHTML = PENCIL;
+      meta.appendChild(eb);
+      fig.appendChild(meta);
       fig.dataset.path = "/" + path;
       setCaption(fig, name, text);
       grid.prepend(fig);

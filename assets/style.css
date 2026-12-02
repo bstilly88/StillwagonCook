@@ -428,3 +428,19 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
 .editor-actions .editor-cancel { background: none; color: var(--accent); }
 .editor-actions button:disabled { opacity: .6; cursor: wait; }
 @media print { .edit-recipe-btn, .recipe-editor { display: none !important; } }
+
+/* Photo caption: name, quiet date, pencil on the right */
+.photo-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.photo-meta figcaption { margin-top: 0; flex: 1; min-width: 0; }
+.photo-card .cap-line { margin: 0; }
+.photo-card figcaption strong { display: inline; }
+.photo-card .cap-date, .comment-head span { color: var(--muted); font-size: .8rem; font-weight: 400; margin-left: 4px; opacity: .85; }
+.photo-card .cap-line strong + .cap-date { margin-left: 2px; }
+.photo-card .cap-line .cap-date:first-child { margin-left: 0; }
+.photo-card .cap-comment { display: block; color: var(--muted); }
+.photo-meta .edit-photo-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; margin: 0; padding: 0; border: 0; border-radius: 999px;
+  background: none; color: var(--muted); opacity: .7; cursor: pointer;
+}
+.photo-meta .edit-photo-btn:hover { opacity: 1; color: var(--accent); background: var(--accent-soft); }
