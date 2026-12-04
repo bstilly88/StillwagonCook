@@ -39,6 +39,7 @@ layout: default
   <input id="search" type="search" placeholder="Search recipes, ingredients, or cooks…" aria-label="Search recipes">
   <div class="chips" role="group" aria-label="Filter by category">
     <button class="chip active" data-cat="all">All</button>
+    <button class="chip chip-new" data-cat="new">New</button>
     {% for cat in categories %}
     <button class="chip" data-cat="{{ cat | slugify }}">{{ cat }}</button>
     {% endfor %}
@@ -53,7 +54,7 @@ layout: default
   <ul class="cards">
     {% for r in in_cat %}
     {% capture haystack %}{{ r.title }} {{ r.from }} {{ r.category }} {{ r.content | strip_html }}{% endcapture %}
-    <li class="card" data-cat="{{ r.category | slugify }}" data-tags="{{ r.tags | join: ' ' | downcase }}" data-search="{{ haystack | strip_newlines | downcase | escape }}">
+    <li class="card" data-cat="{{ r.category | slugify }}" data-new="{% if r.edition contains '2.0' %}1{% endif %}" data-tags="{{ r.tags | join: ' ' | downcase }}" data-search="{{ haystack | strip_newlines | downcase | escape }}">
       <a href="{{ r.url | relative_url }}">
         <h3 class="card-title">{{ r.title }}</h3>
         {% if r.image %}<img src="{{ r.image | relative_url }}" alt="" loading="lazy">{% endif %}

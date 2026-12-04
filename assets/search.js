@@ -11,6 +11,7 @@
     cards.forEach(function (card) {
       var text = card.getAttribute('data-search');
       var catOk = activeCat === 'all' || card.getAttribute('data-cat') === activeCat ||
+        (activeCat === 'new' && card.getAttribute('data-new') === '1') ||
         (activeCat.indexOf('tag-') === 0 && (' ' + card.getAttribute('data-tags') + ' ').indexOf(' ' + activeCat.slice(4) + ' ') !== -1);
       var textOk = words.every(function (w) { return text.indexOf(w) !== -1; });
       var show = catOk && textOk;

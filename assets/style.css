@@ -445,3 +445,5 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
 }
 .photo-meta .edit-photo-btn:hover { opacity: 1; color: var(--accent); background: var(--accent-soft); }
 .print-btn.print-ready { box-shadow: 0 0 0 4px var(--accent-soft); }
+.chip-new { border-color: #b9d3bf; color: #3f6b4a; }
+.chip-new.active, .chip-new:hover { background: #3f6b4a; border-color: #3f6b4a; color: #fff; }
