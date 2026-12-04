@@ -444,3 +444,4 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
   background: none; color: var(--muted); opacity: .7; cursor: pointer;
 }
 .photo-meta .edit-photo-btn:hover { opacity: 1; color: var(--accent); background: var(--accent-soft); }
+.print-btn.print-ready { box-shadow: 0 0 0 4px var(--accent-soft); }
