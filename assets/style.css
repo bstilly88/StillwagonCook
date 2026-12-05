@@ -447,3 +447,15 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
 .print-btn.print-ready { box-shadow: 0 0 0 4px var(--accent-soft); }
 .chip-new { border-color: #b9d3bf; color: #3f6b4a; }
 .chip-new.active, .chip-new:hover { background: #3f6b4a; border-color: #3f6b4a; color: #fff; }
+
+/* Refresh button (home page, top left) */
+.refresh-btn {
+  position: absolute; top: 14px; left: 16px; z-index: 5; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+  border-radius: 999px; background: #fff; border: 1px solid var(--line);
+  color: var(--accent); opacity: .75; transition: opacity .15s;
+}
+.refresh-btn:hover { opacity: 1; border-color: var(--accent-soft); }
+.refresh-btn.spin svg { animation: refresh-spin .8s linear infinite; }
+@keyframes refresh-spin { to { transform: rotate(360deg); } }
+@media print { .refresh-btn { display: none; } }
