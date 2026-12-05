@@ -41,10 +41,14 @@ layout: default
   <div class="chips" role="group" aria-label="Filter by category">
     <button class="chip active" data-cat="all">All</button>
     <button class="chip chip-new" data-cat="new">New</button>
-    {% for cat in categories %}
-    <button class="chip" data-cat="{{ cat | slugify }}">{{ cat }}</button>
-    {% endfor %}
-    <button class="chip chip-garden" data-cat="tag-garden">🌱 Garden</button>
+    <label class="chip chip-select" id="cat-chip">
+      <span id="cat-chip-label">Category</span><span class="caret" aria-hidden="true">▾</span>
+      <select id="cat-select" aria-label="Choose a category">
+        <option value="" selected disabled>Category</option>
+        {% for cat in categories %}<option value="{{ cat | slugify }}">{{ cat }}</option>
+        {% endfor %}<option value="tag-garden">🌱 Garden</option>
+      </select>
+    </label>
   </div>
 </section>
 

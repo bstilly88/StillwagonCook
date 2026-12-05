@@ -459,3 +459,13 @@ html.locked body > :not(.lock):not(script) { display: none !important; }
 .refresh-btn.spin svg { animation: refresh-spin .8s linear infinite; }
 @keyframes refresh-spin { to { transform: rotate(360deg); } }
 @media print { .refresh-btn { display: none; } }
+
+/* One row of filters: All, New, Category dropdown */
+.chips { flex-wrap: nowrap; }
+.chip-select { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+.chip-select .caret { font-size: .75rem; opacity: .7; }
+.chip-select select {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  font-size: 16px; /* stops iPhone from zooming in */ border: 0;
+}
+.chip-select:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }

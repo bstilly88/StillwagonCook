@@ -27,14 +27,36 @@
     empty.hidden = shown !== 0;
   }
 
+  var catSelect = document.getElementById('cat-select');
+  var catChip = document.getElementById('cat-chip');
+  var catLabel = document.getElementById('cat-chip-label');
+
+  function clearActive() {
+    chips.forEach(function (c) { c.classList.remove('active'); });
+    if (catChip) catChip.classList.remove('active');
+  }
+
   chips.forEach(function (chip) {
+    if (chip === catChip) return;
     chip.addEventListener('click', function () {
-      chips.forEach(function (c) { c.classList.remove('active'); });
+      clearActive();
       chip.classList.add('active');
       activeCat = chip.getAttribute('data-cat');
+      if (catSelect) { catSelect.value = ''; catLabel.textContent = 'Category'; }
       update();
     });
   });
+
+  if (catSelect) {
+    catSelect.addEventListener('change', function () {
+      if (!catSelect.value) return;
+      clearActive();
+      catChip.classList.add('active');
+      activeCat = catSelect.value;
+      catLabel.textContent = catSelect.options[catSelect.selectedIndex].text;
+      update();
+    });
+  }
 
   search.addEventListener('input', update);
 })();
