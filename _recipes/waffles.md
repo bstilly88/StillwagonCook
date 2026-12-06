@@ -1,5 +1,5 @@
 ---
-title: "Waffles"
+title: "Everyday Waffles"
 from: "Scott Stillwagon"
 category: "Breads"
 edition: "Stillwagon Cook 2.0"
