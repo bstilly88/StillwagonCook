@@ -4,6 +4,7 @@ from: "Scott Stillwagon"
 category: "Breads"
 edition: "Stillwagon Cook 2.0"
 serves: "8 (8-inch) waffles"
+image: "/assets/photos/family/waffles/20261205-214600-cyat.jpg"
 ---
 
 > These are the lightest, yummiest waffles!
