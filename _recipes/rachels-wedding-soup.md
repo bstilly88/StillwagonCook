@@ -3,6 +3,7 @@ title: "Rachel's Wedding Soup"
 from: "Rachel Stillwagon"
 category: "Soups"
 edition: "Stillwagon Cook: Original Recipe"
+image: "/assets/photos/family/rachels-wedding-soup/20261206-145459-rup2.jpg"
 ---
 
 ## Ingredients
