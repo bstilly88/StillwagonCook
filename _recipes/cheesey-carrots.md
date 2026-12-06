@@ -1,6 +1,6 @@
 ---
 title: "Cheesey Carrots"
-from: "Brittany Robinault, originally from Nadene Robinault"
+from: "Brittany, originally from Nadene Robinault"
 category: "Sides"
 ---
 

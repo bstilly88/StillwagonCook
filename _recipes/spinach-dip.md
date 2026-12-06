@@ -1,6 +1,6 @@
 ---
 title: "Spinach Dip"
-from: "Brittany Robinault, originally from Larae Greer"
+from: "Brittany, originally from Larae Greer"
 category: "Appetizers"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Oreo Pudding Pie"
-from: "Brittany Robinault"
+from: "Brittany"
 category: "Desserts"
 edition: "Stillwagon Cook 2.0"
 image: "/assets/photos/family/oreo-pudding-pie/20261201-221201-16qi.jpg"

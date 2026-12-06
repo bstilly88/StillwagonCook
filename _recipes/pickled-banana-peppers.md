@@ -1,6 +1,6 @@
 ---
 title: "Pickled Banana Peppers"
-from: "Brittany Robinault"
+from: "Brittany"
 category: "Appetizers"
 tags: ["Garden"]
 image: "/assets/photos/family/pickled-banana-peppers/20261202-051506-ujnf.jpg"
