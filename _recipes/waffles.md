@@ -6,6 +6,8 @@ edition: "Stillwagon Cook 2.0"
 serves: "8 (8-inch) waffles"
 ---
 
+> These are the lightest, yummiest waffles!
+
 ## Ingredients
 
 - 1¾ cups flour
