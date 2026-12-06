@@ -1,6 +1,6 @@
 ---
 title: "Waffles"
-from: "Brittany Robinault"
+from: "Scott Stillwagon"
 category: "Breads"
 edition: "Stillwagon Cook 2.0"
 serves: "8 (8-inch) waffles"
