@@ -11,6 +11,8 @@ edition: "Stillwagon Cook 2.0"
 - 1 cup sugar
 - ½ cup good plain yogurt with active cultures (Stonyfield is a good brand; do not use flavored yogurt)
 
+**About the starter yogurt:** Once you make your first batch, you can use some of it to start the next one. You can also buy a large container of Stonyfield, freeze it in portions, and take one out when you're ready to make a batch. Frozen starter doesn't work quite as well, so when I use frozen I add a little more, about ¾ cup.
+
 ## Steps
 
 1. Heat the milk (1 gallon) to 200°F and keep it there for about 10 minutes. (I like to put it in an Instant Pot set to 230°F for 90 minutes.)
