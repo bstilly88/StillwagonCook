@@ -4,6 +4,7 @@ from: "Sandy Baluch and Brittany"
 category: "Breakfast"
 edition: "Stillwagon Cook 2.0"
 image: "/assets/photos/family/homemade-yogurt/20261206-104118-8r3t.jpg"
+added: 2026-12-06 10:11:37 -0500
 ---
 
 > This yogurt takes a long time and sounds involved at first, but it's really just a lot of wait time. Make sure you start either at night or first thing in the morning so you don't have steps to do in the middle of the night.

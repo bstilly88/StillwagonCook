@@ -3,6 +3,7 @@ title: "Zucchini Relish"
 from: "Rachel Stillwagon"
 category: "Appetizers"
 tags: ["Garden"]
+added: 2026-11-14 22:50:53 -0500
 ---
 
 ## Ingredients

@@ -5,6 +5,7 @@ category: "Breads"
 edition: "Stillwagon Cook 2.0"
 serves: "8 (8-inch) waffles"
 image: "/assets/photos/family/waffles/20261205-214600-cyat.jpg"
+added: 2026-12-05 21:01:10 -0500
 ---
 
 > These are the lightest, yummiest waffles!

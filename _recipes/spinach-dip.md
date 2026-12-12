@@ -2,6 +2,7 @@
 title: "Spinach Dip"
 from: "Brittany, originally from Larae Greer"
 category: "Appetizers"
+added: 2026-11-14 22:50:53 -0500
 ---
 
 > This is our easy go-to for any party.

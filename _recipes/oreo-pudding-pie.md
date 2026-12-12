@@ -4,6 +4,7 @@ from: "Brittany"
 category: "Desserts"
 edition: "Stillwagon Cook 2.0"
 image: "/assets/photos/family/oreo-pudding-pie/20261201-221201-16qi.jpg"
+added: 2026-11-26 22:17:09 -0500
 ---
 
 > This is Aubrey’s favorite, and she’s really great at making it too!

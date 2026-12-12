@@ -1,0 +1,46 @@
+---
+layout: default
+title: What's New
+permalink: /whats-new/
+---
+{%- comment -%}
+  Newsfeed of recent activity: new recipes (those with an "added" date), family photos and
+  comments. Everything is gathered here when the site is built, then sorted and grouped by
+  day in the browser so "Today" and "Yesterday" are always right.
+{%- endcomment -%}
+{%- assign feed_recipes = site.recipes | where_exp: "r", "r.added" -%}
+{%- assign family_files = site.static_files | where_exp: "f", "f.path contains '/assets/photos/family/'" -%}
+<a class="back" href="{{ '/' | relative_url }}">&larr; All recipes</a>
+<section class="feed-page">
+  <h1 class="feed-title">What's New</h1>
+  <p class="feed-sub">New recipes, photos, and comments from the family.</p>
+  <ol class="feed" id="feed"></ol>
+  <p class="feed-empty" id="feed-empty" hidden>Nothing new yet. Add a photo or a comment to a recipe and it will show up here.</p>
+  <button class="feed-more" id="feed-more" type="button" hidden>Show more</button>
+</section>
+
+<script>
+  window.FEED_ITEMS = [
+    {%- for r in feed_recipes -%}
+    {"type":"recipe","date":{{ r.added | date_to_xmlschema | jsonify }},"title":{{ r.title | jsonify }},"url":{{ r.url | relative_url | jsonify }},"from":{{ r.from | jsonify }},"category":{{ r.category | jsonify }},"image":{% if r.image %}{{ r.image | relative_url | jsonify }}{% else %}null{% endif %}},
+    {%- endfor -%}
+    {%- for f in family_files -%}
+    {%- assign parts = f.path | split: "/" -%}
+    {%- assign slug = parts[4] -%}
+    {%- assign rec = site.recipes | where: "slug", slug | first -%}
+    {%- if rec -%}
+    {%- assign note = site.photo_notes | where: "photo", f.path | first -%}
+    {%- assign b = f.basename -%}
+    {"type":"photo","stamp":{{ b | jsonify }},"title":{{ rec.title | jsonify }},"url":{{ rec.url | relative_url | jsonify }},"image":{{ f.path | relative_url | jsonify }},"name":{{ note.name | jsonify }},"text":{{ note.text | jsonify }}},
+    {%- endif -%}
+    {%- endfor -%}
+    {%- for c in site.comments -%}
+    {%- assign rec = site.recipes | where: "slug", c.recipe | first -%}
+    {%- if rec -%}
+    {"type":"comment","date":{{ c.date | date_to_xmlschema | jsonify }},"title":{{ rec.title | jsonify }},"url":{{ rec.url | relative_url | jsonify }},"name":{{ c.name | jsonify }},"text":{{ c.text | jsonify }}},
+    {%- endif -%}
+    {%- endfor -%}
+    null
+  ].filter(Boolean);
+</script>
+<script src="{{ '/assets/feed.js' | relative_url }}"></script>

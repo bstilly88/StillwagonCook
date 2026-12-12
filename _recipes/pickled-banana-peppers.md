@@ -4,6 +4,7 @@ from: "Brittany"
 category: "Appetizers"
 tags: ["Garden"]
 image: "/assets/photos/family/pickled-banana-peppers/20261202-051506-ujnf.jpg"
+added: 2026-11-14 22:50:53 -0500
 ---
 
 > We love these peppers on our homemade pizzas or just thrown into any Italian dish.
