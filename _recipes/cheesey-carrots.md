@@ -2,6 +2,7 @@
 title: "Cheesey Carrots"
 from: "Brittany, originally from Nadene Robinault"
 category: "Sides"
+image: "/assets/photos/family/cheesey-carrots/20261202-053442-k1u5.jpg"
 ---
 
 ## Ingredients

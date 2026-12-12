@@ -34,6 +34,20 @@
     });
   }
   markCover(box.dataset.cover);
+
+  /* Save a photo as the recipe's card photo (the image line in the recipe file). */
+  function setCover(path) {
+    return K.update(recipeFile, text => {
+      const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      if (!m) throw new Error("Couldn't read the recipe's settings.");
+      const line = `image: ${JSON.stringify(path)}`;
+      const head = /^image:.*$/m.test(m[1]) ? m[1].replace(/^image:.*$/m, line) : `${m[1]}\n${line}`;
+      return text.replace(m[1], head);
+    }, `Set recipe card photo for ${title}`).then(r => {
+      if (r.ok) { box.dataset.cover = path; markCover(path); }
+      return r;
+    });
+  }
   grid.addEventListener("click", async e => {
     const btn = e.target.closest(".cover-btn");
     if (!btn || btn.classList.contains("on")) return;
@@ -42,15 +56,8 @@
     btn.disabled = true;
     say("Setting the recipe card photo…");
     try {
-      const r = await K.update(recipeFile, text => {
-        const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-        if (!m) throw new Error("Couldn't read the recipe's settings.");
-        const line = `image: ${JSON.stringify(path)}`;
-        const head = /^image:.*$/m.test(m[1]) ? m[1].replace(/^image:.*$/m, line) : `${m[1]}\n${line}`;
-        return text.replace(m[1], head);
-      }, `Set recipe card photo for ${title}`);
+      const r = await setCover(path);
       if (!r.ok) { if (r.need === "password") askPassword(); else say("Uploads aren't set up yet.", true); return; }
-      markCover(path);
       say("Done! The recipe card will show this photo in a minute or two.");
     } catch (err) {
       say(err.message || "Something went wrong. Try again.", true);
@@ -247,10 +254,18 @@
       fig.appendChild(meta);
       fig.dataset.path = "/" + path;
       setCaption(fig, name, text);
+      const firstPhoto = !box.dataset.cover && !grid.querySelector(".photo-card");
       grid.prepend(fig);
       empty.hidden = true;
       closeForm();
       if (!status.classList.contains("bad")) say("Photo added! Everyone will see it in a minute or two.");
+      /* The first photo on a recipe with no card photo becomes the card photo automatically. */
+      if (firstPhoto) {
+        try {
+          const r = await setCover("/" + path);
+          if (r.ok && !status.classList.contains("bad")) say("Photo added, and it's now the recipe card photo! Everyone will see it in a minute or two.");
+        } catch (_) { /* the photo is up; the card photo can still be chosen by hand */ }
+      }
     } catch (err) {
       say(err.message || "Something went wrong. Try again.", true);
     } finally {
