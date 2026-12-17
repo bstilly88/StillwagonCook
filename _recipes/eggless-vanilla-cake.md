@@ -8,7 +8,8 @@ time: "About 2 hours (including cooling)"
 added: 2026-12-16 19:00:00 -0500
 ---
 
-> Adapted from [Cakes by MK](https://cakesbymk.com/recipe/moist-eggless-vanilla-cake/). Makes two 8-inch layers.
+> My Mom found this recipe a few years back and made it for my birthday. We’ve loved it ever since. -Brittany
+Adapted from [Cakes by MK](https://cakesbymk.com/recipe/moist-eggless-vanilla-cake/).
 
 ## Ingredients
 
@@ -36,7 +37,4 @@ added: 2026-12-16 19:00:00 -0500
 
 ## Tips
 
-- Weighing the flour and sugar in grams gives the most reliable result.
-- Use regular yogurt. Low-fat Greek yogurt may work, but full-fat Greek can throw off the texture.
-- Ovens vary, so start checking at 28 minutes; it can take a few minutes longer.
-- The original recipe pairs it with a stabilized whipped cream frosting.
+- pair this with daisy ducks vanilla frosting for a yummmy combo!
