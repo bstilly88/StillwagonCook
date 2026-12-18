@@ -5,6 +5,7 @@ category: "Desserts"
 edition: "Stillwagon Cook 2.0"
 time: "About 2 hours (including cooling)"
 added: 2026-12-16 19:00:00 -0500
+image: "/assets/photos/family/eggless-vanilla-cake/20261218-162653-9vs6.jpg"
 ---
 
 > My Mom found this recipe a few years back and made it for my birthday. We’ve loved it ever since. -Brittany
