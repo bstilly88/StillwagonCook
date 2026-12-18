@@ -3,6 +3,7 @@ title: "Daisy Duck's Vanilla Frosting"
 from: "Christen and Brittany Stillwagon"
 category: "Desserts"
 edition: "Stillwagon Cook: Original Recipe"
+image: "/assets/photos/family/daisy-ducks-vanilla-frosting/20261218-162118-et51.jpg"
 ---
 
 ## What you need
