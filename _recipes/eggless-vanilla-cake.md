@@ -13,16 +13,16 @@ Adapted from [Cakes by MK](https://cakesbymk.com/recipe/moist-eggless-vanilla-ca
 
 ## Ingredients
 
-- 2½ cups (330 g) all-purpose flour
+- 2½ cups all-purpose flour
 - 2½ tsp baking powder
 - ½ tsp salt
-- ¾ cup (185 g) regular plain yogurt (not Greek), at room temperature
-- 1½ cups (300 g) granulated sugar
+- ¾ cup regular plain yogurt (not Greek), at room temperature
+- 1½ cups granulated sugar
 - 1½ tbsp vanilla extract
 - ½ tsp baking soda
-- ½ cup (113 g) unsalted butter
-- ¼ cup (50 g) neutral vegetable oil, such as canola
-- 1 cup (240 g) milk
+- ½ cup unsalted butter
+- ¼ cup neutral vegetable oil, such as canola
+- 1 cup milk
 
 ## Steps
 
