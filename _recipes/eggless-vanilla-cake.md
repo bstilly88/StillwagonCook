@@ -3,7 +3,6 @@ title: "Eggless Vanilla Cake"
 from: "Rachel Stillwagon"
 category: "Desserts"
 edition: "Stillwagon Cook 2.0"
-serves: "12"
 time: "About 2 hours (including cooling)"
 added: 2026-12-16 19:00:00 -0500
 ---
