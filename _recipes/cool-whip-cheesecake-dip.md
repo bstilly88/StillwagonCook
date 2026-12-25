@@ -4,6 +4,7 @@ from: "Shari Twigg"
 category: "Appetizers"
 serves: "About 2 cups"
 edition: "Stillwagon Cook: Original Recipe"
+image: "/assets/photos/family/cool-whip-cheesecake-dip/20261225-110654-nplg.jpg"
 ---
 
 ## Ingredients
